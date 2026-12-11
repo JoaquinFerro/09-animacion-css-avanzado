@@ -1,0 +1,246 @@
+/* ==========================================================================
+   1. RESET Y ESTILOS GLOBALES
+   ========================================================================== */
+
+/* Elimina márgenes y rellenos por defecto de todos los elementos */
+* {
+  padding: 0;
+  margin: 0;
+}
+
+/* Fuente base para todo el documento */
+body {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: small;
+}
+
+/* Estilo para los textos debajo de las imágenes de la galería */
+.caption {
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   2. ESTRUCTURA PRINCIPAL (CSS GRID LAYOUT)
+   ========================================================================== */
+
+/* En móviles, todo va apilado en una sola columna */
+body {
+  display: grid;
+  grid-template-areas:
+    "header"
+    "menu"
+    "main"
+    "footer";
+  grid-template-rows: auto 1fr auto;
+}
+
+header {
+  grid-area: header;
+  background-color: aqua;
+  min-height: 100%;
+}
+
+menu {
+  grid-area: menu;
+  background-color: #007bff;
+}
+
+main {
+  grid-area: main;
+  min-height: 50px;
+}
+
+footer {
+  grid-area: footer;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(1, 47, 107, 255);
+  color: white;
+}
+
+/* ==========================================================================
+   3. HEADER Y CARRUSEL (SLIDER)
+   ========================================================================== */
+
+/* Contenedor principal del carrusel: oculta lo que se sale de la pantalla */
+.slider-frame {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* La lista de imágenes mide 4 veces el ancho de la pantalla */
+.slider-frame ul {
+  display: flex;
+  padding: 0;
+  margin: 0;
+  width: 400%; 
+  /* Animación: nombre, duración, repetición, dirección, curva de velocidad */
+  animation: slide 20s infinite alternate ease-in-out;
+  /* Truco de rendimiento: avisa al navegador que prepare la GPU para animar transform */
+  will-change: transform;
+}
+
+/* Cada imagen ocupa 1/4 del contenedor total (25% de 400% = 100% de pantalla) */
+.slider-frame li {
+  width: 25%; 
+  flex-shrink: 0; /* Evita que las imágenes se aplasten para intentar caber */
+  list-style: none;
+}
+
+/* Las imágenes mantienen su proporción original y no dejan espacios fantasma */
+.slider-frame img {
+  width: 100%;
+  height: auto; 
+  display: block;
+}
+
+/* Fotogramas clave de la animación (usando transform para máximo rendimiento) */
+@keyframes slide {
+  0%, 20% {
+    transform: translateX(0);
+  }
+  25%, 45% {
+    transform: translateX(-25%); /* Mueve exactamente 1 imagen */
+  }
+  50%, 70% {
+    transform: translateX(-50%); /* Mueve 2 imágenes */
+  }
+  75%, 100% {
+    transform: translateX(-75%); /* Mueve 3 imágenes */
+  }
+}
+
+/* ==========================================================================
+   4. MENÚ DE NAVEGACIÓN Y LOGO
+   ========================================================================== */
+
+.logo {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center; /* Centra el logo horizontalmente */
+}
+
+.logo img {
+  width: 50px;
+  height: 50px;
+}
+
+ul {
+  list-style-type: none;
+  display: flex;
+  justify-content: center;
+}
+
+menu li {
+  margin: 10px;
+}
+
+menu a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+
+/* Efecto al pasar el mouse por los enlaces del menú */
+menu a:hover {
+  color: rgb(49, 48, 48);
+}
+
+/* ==========================================================================
+   5. GRILLA DE IMÁGENES (GALERÍA)
+   ========================================================================== */
+
+/* Grid inteligente: crea tantas columnas como quepan (min 300px) */
+.grid-container {
+  margin-top: 20px;
+  margin-left: 20px;
+  margin-right: 20px;
+  margin-bottom: 20px;
+  display: grid;
+  gap: 40px; /* Espacio entre imágenes */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* Estilos base de las fotos de la galería */
+
+.grid-item img {
+  width: 100%;
+  height: 250px; /* Forzamos a que todas las cajas midan lo mismo de alto */
+  object-fit: cover; /* Recorta los bordes sobrantes de forma elegante (sin aplastar) */
+  border-radius: 5px;
+  border: 5px solid #494949;
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out; 
+}
+/* Efecto 3D al pasar el mouse: la imagen flota y proyecta sombra */
+.grid-item img:hover {
+  transform: translateY(-10px);
+  box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   6. FOOTER (REDES SOCIALES)
+   ========================================================================== */
+
+.log-twitter {
+  color: white;
+  margin-right: 40px;
+  margin-left: 50px;
+}
+
+.log-facebook {
+  color: white;
+}
+
+/* ==========================================================================
+   7. MEDIA QUERIES (DISEÑO RESPONSIVO)
+   ========================================================================== */
+
+/* A partir de 576px (Tablets y PCs), cambiamos la estructura a 2 columnas (menú lateral) */
+@media (width >= 576px) {
+  body {
+    grid-auto-rows: 150px auto;
+    grid-template-columns: 150px auto; /* Menú de 150px a la izquierda, contenido a la derecha */
+    grid-template-areas:
+      "header header"
+      "menu main"
+      "footer footer";
+  }
+  
+  main {
+    min-height: 100vh;
+  }
+
+  .logo {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* En PC, el menú se vuelve vertical */
+  menu ul {
+    font-weight: bold;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* ==========================================================================
+   8. ACCESIBILIDAD (PREFERENCIAS DEL USUARIO)
+   ========================================================================== */
+
+/* Si el usuario configuró su sistema para reducir movimiento, desactiva animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

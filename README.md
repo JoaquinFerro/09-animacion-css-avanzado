@@ -43,7 +43,6 @@ Practicar el uso de animaciones CSS y maquetación avanzada en un sitio multipá
     │   └── style.css       ← estilos, animaciones y grid
     └── images/
         └── imágenes de los destinos turísticos
-
 ```        
 
 ## 🎨 Secciones del sitio

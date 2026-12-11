@@ -44,80 +44,69 @@ Practicar el uso de animaciones CSS y maquetación avanzada en un sitio multipá
     └── images/
         └── imágenes de los destinos turísticos
 
-        🎨 Secciones del sitio
-Header (Carrusel)
+---
 
-Slider automático de 4 imágenes por página
+## 🎨 Secciones del sitio
 
-Animación infinita controlada por @keyframes con transiciones suaves (ease-in-out)
+1. **Header (Carrusel)**
+   * Slider automático de 4 imágenes por página
+   * Animación infinita controlada por `@keyframes` con transiciones suaves (ease-in-out)
 
-Menu (Navegación)
+2. **Menu (Navegación)**
+   * Logo de la marca "GJ"
+   * Enlaces a las 3 páginas (España, Colombia, Venecia)
+   * Adaptación de menú horizontal (móvil) a vertical lateral (escritorio)
 
-Logo de la marca "GJ"
+3. **Main — Galería**
+   * Grilla inteligente de 8 imágenes por destino
+   * Tarjetas con efecto hover 3D (elevación y sombra)
+   * Textos descriptivos alineados uniformemente
 
-Enlaces a las 3 páginas (España, Colombia, Venecia)
+4. **Footer (Inferior)**
+   * Redes sociales con iconos, atributos `aria-label` y seguridad (`rel="noopener noreferrer"`)
+   * Copyright
 
-Adaptación de menú horizontal (móvil) a vertical lateral (escritorio)
+---
 
-Main — Galería
+## 🧠 Aprendizajes
 
-Grilla inteligente de 8 imágenes por destino
+* **Optimización de animaciones:**
+   * Entender la diferencia entre animar `margin` (que causa reflow y consume CPU) vs animar `transform` (acelerado por la GPU).
+   * Uso de `will-change: transform` para mejorar el rendimiento.
+   * Matemáticas del carrusel: manejo de porcentajes (`width: 400%` y `translateX(-25%)`) para mover exactamente una imagen a la vez.
 
-Tarjetas con efecto hover 3D (elevación y sombra)
+* **Efectos visuales avanzados:**
+   * Creación de sombras dinámicas (`box-shadow`) y elevación (`translateY`) en estados `:hover`.
+   * Uso de `object-fit: cover` para garantizar simetría visual en imágenes con distintas proporciones sin deformarlas.
 
-Textos descriptivos alineados uniformemente
+* **CSS Grid Moderno:**
+   * Implementación de `grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))` para eliminar la necesidad de Media Queries en la galería.
 
-Footer (Inferior)
+* **Accesibilidad y Buenas Prácticas:**
+   * Implementación de `@media (prefers-reduced-motion: reduce)` para usuarios con sensibilidad al movimiento (vértigo o migrañas).
+   * Limpieza de etiquetas obsoletas (reemplazo de `<center>` por clases CSS).
+   * Uso de `aria-label` en enlaces que solo contienen iconos.
 
-Redes sociales con iconos, atributos aria-label y seguridad (rel="noopener noreferrer")
+---
 
-Copyright
+## 📅 Línea de tiempo
 
-🧠 Aprendizajes
-Optimización de animaciones:
+* 2024 — Ejercicio original del Módulo de CSS Avanzado (Animaciones) en Desafío Latam
+* Diciembre 2026 — Revisión profunda, optimización del carrusel y corrección de errores de responsive
+* Diciembre 2026 — Publicado en GitHub como pieza de portafolio
 
-Entender la diferencia entre animar margin (que causa reflow y consume CPU) vs animar transform (acelerado por la GPU).
+---
 
-Uso de will-change: transform para mejorar el rendimiento.
+## 👤 Autor
 
-Matemáticas del carrusel: manejo de porcentajes (width: 400% y translateX(-25%)) para mover exactamente una imagen a la vez.
+**Joaquín Ferro Vasco**
 
-Efectos visuales avanzados:
+* 🎨 Diseñador Gráfico | Desarrollador Front-End en formación
+* 📧 [joaquin.ferro@gmail.com](mailto:joaquin.ferro@gmail.com)
+* 🐙 [GitHub](https://github.com/JoaquinFerro)
+* 💼 [LinkedIn](https://www.linkedin.com/in/tu-perfil)
+* 🌐 [Portafolio personal](https://tu-portafolio.com)
 
-Creación de sombras dinámicas (box-shadow) y elevación (translateY) en estados :hover.
+---
 
-Uso de object-fit: cover para garantizar simetría visual en imágenes con distintas proporciones sin deformarlas.
-
-CSS Grid Moderno:
-
-Implementación de grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) para eliminar la necesidad de Media Queries en la galería.
-
-Accesibilidad y Buenas Prácticas:
-
-Implementación de @media (prefers-reduced-motion: reduce) para usuarios con sensibilidad al movimiento (vértigo o migrañas).
-
-Limpieza de etiquetas obsoletas (reemplazo de <center> por clases CSS).
-
-Uso de aria-label en enlaces que solo contienen iconos.
-
-📅 Línea de tiempo
-2024 — Ejercicio original del Módulo de CSS Avanzado (Animaciones) en Desafío Latam
-
-Diciembre 2026 — Revisión profunda, optimización del carrusel y corrección de errores de responsive
-
-Diciembre 2026 — Publicado en GitHub como pieza de portafolio
-
-👤 Autor
-Joaquín Ferro Vasco
-
-🎨 Diseñador Gráfico | Desarrollador Front-End en formación
-
-📧 joaquin.ferro@gmail.com
-
-🐙 GitHub
-
-💼 LinkedIn
-
-🌐 Portafolio personal
-
-Este proyecto forma parte de mi proceso de aprendizaje en desarrollo front-end. Agradezco cualquier comentario o sugerencia.
+*Este proyecto forma parte de mi proceso de aprendizaje en desarrollo front-end. Agradezco cualquier comentario o sugerencia.*
